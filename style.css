@@ -1,0 +1,446 @@
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --panel-soft: #f8f9fb;
+  --line: #e5e7eb;
+  --line-strong: #d7dbe3;
+  --text: #121826;
+  --muted: #6b7280;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --danger: #c2410c;
+  --danger-soft: #fff1ea;
+  --shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 24%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 20%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  color: var(--text);
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 18px 52px;
+}
+
+.hero,
+.panel,
+.trade-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.hero {
+  display: block;
+  padding: 24px 26px;
+  border-radius: 26px;
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font: 700 0.76rem/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+h1 {
+  font: 700 clamp(2rem, 4vw, 3.5rem)/0.96 "Space Grotesk", sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.summary-card,
+.mini-stat,
+.calc-item,
+.plan-profit {
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  border-radius: 18px;
+}
+
+.trade-meta,
+.row-header,
+label span,
+.calc-item span,
+#list-caption {
+  color: var(--muted);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-card {
+  padding: 14px;
+}
+
+.summary-card strong {
+  display: block;
+  margin-top: 8px;
+  font: 700 1.05rem/1.1 "Space Grotesk", sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 20px;
+}
+
+.panel-title,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-title {
+  margin-bottom: 16px;
+}
+
+.panel-title h2,
+.section-head h3 {
+  font: 700 1rem/1.1 "Space Grotesk", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.trade-form,
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.controls-layout {
+  display: grid;
+  gap: 10px;
+}
+
+.export-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.filter-form,
+.cost-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(15, 118, 110, 0.5);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.danger-btn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.control-panel,
+.panel-list {
+  margin-top: 18px;
+}
+
+.trade-list {
+  display: grid;
+  gap: 16px;
+}
+
+.trade-card {
+  border-radius: 26px;
+  padding: 18px;
+}
+
+.trade-card-head,
+.trade-card-actions,
+.stat-strip,
+.trade-grid,
+.entry-row,
+.sell-row,
+.calc-grid {
+  display: grid;
+}
+
+.trade-card-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.trade-symbol {
+  font: 700 1.2rem/1 "Space Grotesk", sans-serif;
+}
+
+.trade-meta {
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+
+.trade-card-actions {
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.stat-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mini-stat {
+  padding: 12px 14px;
+}
+
+.mini-stat strong {
+  display: block;
+  margin-top: 8px;
+  font: 700 1rem/1.12 "Space Grotesk", sans-serif;
+}
+
+.trade-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.trade-section {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.trade-section-wide {
+  margin-top: 14px;
+}
+
+.section-head {
+  margin-bottom: 12px;
+}
+
+.section-head p {
+  display: none;
+}
+
+.row-header,
+.entry-row,
+.sell-row {
+  grid-template-columns: 0.72fr 1fr 0.95fr 0.7fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.sell-row,
+.row-header.sell-plan-header {
+  grid-template-columns: 0.72fr 1fr 0.9fr 0.55fr 1fr;
+}
+
+.row-header {
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
+
+.entry-grid,
+.sell-grid,
+.calc-grid {
+  gap: 8px;
+}
+
+.calc-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.calc-item {
+  padding: 12px 14px;
+}
+
+.calc-item strong {
+  display: block;
+  margin-top: 6px;
+  font: 700 1rem/1.15 "Space Grotesk", sans-serif;
+}
+
+.plan-profit {
+  padding: 10px 12px;
+  font-weight: 700;
+}
+
+.plan-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.inline-field {
+  margin-bottom: 12px;
+  max-width: 220px;
+}
+
+.memo-area {
+  grid-column: 1 / -1;
+}
+
+.empty-state {
+  padding: 36px 18px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 20px;
+  color: var(--muted);
+  background: rgba(248, 250, 252, 0.8);
+}
+
+@media (max-width: 1120px) {
+  .hero,
+  .layout,
+  .trade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-form,
+  .cost-form,
+  .calc-grid,
+  .stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 16px 12px 36px;
+  }
+
+  .hero,
+  .panel,
+  .trade-card {
+    border-radius: 20px;
+    padding: 16px;
+  }
+
+  .trade-form,
+  .result-grid,
+  .filter-form,
+  .cost-form,
+  .summary-grid,
+  .stat-strip,
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .export-actions {
+    flex-direction: column;
+  }
+
+  .trade-card-head {
+    grid-template-columns: 1fr;
+  }
+
+  .trade-card-actions {
+    grid-auto-flow: row;
+  }
+
+  .row-header {
+    display: none;
+  }
+
+  .entry-row,
+  .sell-row {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+}

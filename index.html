@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스윙/단타 시뮬레이터</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-main">
+          <p class="eyebrow">SWING STOCK</p>
+          <h1>Trading Board</h1>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-form">
+          <div class="panel-title">
+            <h2>새 종목 추가</h2>
+          </div>
+
+          <form id="trade-form" class="trade-form">
+            <label>
+              <span>종목명</span>
+              <input name="symbol" type="text" placeholder="예: 삼성전자" required />
+            </label>
+            <label>
+              <span>시장 통화</span>
+              <select name="currency">
+                <option value="KRW">원화 (국장)</option>
+                <option value="USD">달러 (미장)</option>
+              </select>
+            </label>
+            <label>
+              <span>메모</span>
+              <input name="memo" type="text" placeholder="예: 20일선 눌림목" />
+            </label>
+            <label>
+              <span>1차 매수가</span>
+              <input name="entry1Price" type="number" min="0" step="0.01" placeholder="70000" required />
+            </label>
+            <label>
+              <span>1차 수량</span>
+              <input name="entry1Qty" type="number" min="0" step="1" placeholder="10" required />
+            </label>
+            <label>
+              <span>2차 수량</span>
+              <input name="entry2Qty" type="number" min="0" step="1" value="10" />
+            </label>
+            <label>
+              <span>3차 수량</span>
+              <input name="entry3Qty" type="number" min="0" step="1" value="10" />
+            </label>
+            <label>
+              <span>허용 손실액</span>
+              <input name="lossAmount" type="number" min="0" step="1" value="200000" />
+            </label>
+            <button type="submit" class="primary-btn">종목 추가</button>
+          </form>
+        </section>
+
+        <section class="panel panel-summary">
+          <div class="panel-title">
+            <h2>매매 요약</h2>
+          </div>
+          <div id="summary-grid" class="summary-grid"></div>
+        </section>
+      </main>
+
+      <section class="panel control-panel">
+        <div class="panel-title">
+          <h2>조회 및 비용 설정</h2>
+        </div>
+        <div class="controls-layout">
+          <form id="filter-form" class="filter-form">
+            <label>
+              <span>검색</span>
+              <input id="search-input" type="text" placeholder="종목명 또는 메모 검색" />
+            </label>
+            <label>
+              <span>통화</span>
+              <select id="currency-filter">
+                <option value="all">전체</option>
+                <option value="KRW">원화</option>
+                <option value="USD">달러</option>
+              </select>
+            </label>
+            <label>
+              <span>상태</span>
+              <select id="status-filter">
+                <option value="all">전체</option>
+                <option value="open">진행중</option>
+                <option value="success">성공</option>
+                <option value="fail">실패</option>
+              </select>
+            </label>
+            <label>
+              <span>정렬</span>
+              <select id="sort-filter">
+                <option value="latest">최신순</option>
+                <option value="oldest">오래된순</option>
+                <option value="profit_desc">손익 높은순</option>
+                <option value="profit_asc">손익 낮은순</option>
+              </select>
+            </label>
+            <button id="reset-filter-btn" type="button" class="secondary-btn">필터 초기화</button>
+          </form>
+
+          <form id="cost-form" class="cost-form">
+            <label>
+              <span>매수 수수료율 (%)</span>
+              <input id="buy-fee-rate" type="number" min="0" step="0.001" />
+            </label>
+            <label>
+              <span>매도 수수료율 (%)</span>
+              <input id="sell-fee-rate" type="number" min="0" step="0.001" />
+            </label>
+            <label>
+              <span>매도 세금 (%)</span>
+              <input id="sell-tax-rate" type="number" min="0" step="0.001" />
+            </label>
+            <label>
+              <span>USD/KRW 환율</span>
+              <input id="usd-krw-rate" type="number" min="0" step="0.01" />
+            </label>
+            <button id="reset-cost-btn" type="button" class="secondary-btn">기본 비용 재설정</button>
+          </form>
+          <div class="export-actions">
+            <button id="export-json-btn" type="button" class="secondary-btn">JSON 내보내기</button>
+            <button id="export-csv-btn" type="button" class="secondary-btn">CSV 내보내기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-list">
+        <div class="panel-title">
+          <h2>종목별 시뮬레이션</h2>
+          <p id="list-caption"></p>
+        </div>
+        <div id="trade-list" class="trade-list"></div>
+      </section>
+    </div>
+
+    <template id="trade-card-template">
+      <article class="trade-card">
+        <div class="trade-card-head">
+          <div>
+            <p class="trade-symbol"></p>
+            <p class="trade-meta"></p>
+          </div>
+          <div class="trade-card-actions">
+            <button type="button" class="secondary-btn reset-defaults-btn">기본값 재적용</button>
+            <button type="button" class="danger-btn delete-btn">삭제</button>
+          </div>
+        </div>
+
+        <div class="stat-strip"></div>
+
+        <div class="trade-grid">
+          <section class="trade-section">
+            <div class="section-head">
+              <h3>진입 계획</h3>
+            </div>
+            <div class="row-header">
+              <span>차수</span>
+              <span>매수가</span>
+              <span>수량</span>
+              <span>체결</span>
+            </div>
+            <div class="entry-grid"></div>
+          </section>
+
+          <section class="trade-section">
+            <div class="section-head">
+              <h3>청산 계획</h3>
+            </div>
+            <div class="row-header sell-plan-header">
+              <span>차수</span>
+              <span>매도가</span>
+              <span>수량</span>
+              <span>실현</span>
+              <span>평단 대비</span>
+            </div>
+            <div class="sell-grid"></div>
+          </section>
+        </div>
+
+        <section class="trade-section trade-section-wide">
+          <div class="section-head">
+            <h3>자동 계산</h3>
+          </div>
+          <label class="inline-field">
+            <span>허용 손실액</span>
+            <input class="loss-amount-input" type="number" min="0" step="1" />
+          </label>
+          <div class="calc-grid"></div>
+        </section>
+
+        <section class="trade-section trade-section-wide">
+          <div class="section-head">
+            <h3>거래 결과</h3>
+          </div>
+          <div class="result-grid">
+            <label>
+              <span>상태</span>
+              <select class="status-input">
+                <option value="open">진행중</option>
+                <option value="success">성공</option>
+                <option value="fail">실패</option>
+              </select>
+            </label>
+            <label>
+              <span>평균 청산가</span>
+              <input class="exit-price-input" type="number" min="0" step="0.01" readonly />
+            </label>
+            <label>
+              <span>청산 수량</span>
+              <input class="closed-qty-input" type="number" min="0" step="1" readonly />
+            </label>
+            <label class="memo-area">
+              <span>결과 메모</span>
+              <textarea class="result-note-input" rows="3" placeholder="예: 2차까지만 체결 후 장중 익절"></textarea>
+            </label>
+          </div>
+        </section>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
