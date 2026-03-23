@@ -13,6 +13,9 @@ const DEFAULT_FILTERS = {
   status: "all",
   sort: "latest",
 };
+const DEFAULT_UI = {
+  activeView: "register",
+};
 
 const state = loadState();
 
@@ -36,6 +39,8 @@ const exportCsvBtn = document.querySelector("#export-csv-btn");
 const listCaption = document.querySelector("#list-caption");
 const tradeFormCurrency = tradeForm.querySelector('[name="currency"]');
 const tradeFormLossAmount = tradeForm.querySelector('[name="lossAmount"]');
+const viewTabs = Array.from(document.querySelectorAll(".view-tab"));
+const viewPages = Array.from(document.querySelectorAll(".view-page"));
 
 const money = new Intl.NumberFormat("ko-KR", {
   maximumFractionDigits: 0,
@@ -129,6 +134,18 @@ exportCsvBtn.addEventListener("click", () => {
   );
 });
 
+viewTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const nextView = tab.dataset.view === "manage" ? "manage" : "register";
+    if (state.ui.activeView === nextView) {
+      return;
+    }
+    state.ui.activeView = nextView;
+    persist();
+    render();
+  });
+});
+
 applyTradeFormCurrencyDefaults();
 render();
 
@@ -177,8 +194,19 @@ function buildTrade({ symbol, currency, memo, entry1Price, entry1Qty, entry2Qty,
 
 function render() {
   syncControlValues();
+  syncView();
   renderSummary();
   renderTrades();
+}
+
+function syncView() {
+  const activeView = state.ui.activeView === "manage" ? "manage" : "register";
+  viewTabs.forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.view === activeView);
+  });
+  viewPages.forEach((page) => {
+    page.classList.toggle("active", page.dataset.viewPanel === activeView);
+  });
 }
 
 function renderSummary() {
@@ -528,6 +556,7 @@ function loadState() {
       trades: [],
       settings: { ...DEFAULT_SETTINGS },
       filters: { ...DEFAULT_FILTERS },
+      ui: { ...DEFAULT_UI },
     };
   }
 
@@ -539,6 +568,7 @@ function loadState() {
         trades: parsed.map(normalizeTrade),
         settings: { ...DEFAULT_SETTINGS },
         filters: { ...DEFAULT_FILTERS },
+        ui: { ...DEFAULT_UI },
       };
     }
 
@@ -546,12 +576,14 @@ function loadState() {
       trades: Array.isArray(parsed.trades) ? parsed.trades.map(normalizeTrade) : [],
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
       filters: { ...DEFAULT_FILTERS, ...(parsed.filters || {}) },
+      ui: { ...DEFAULT_UI, ...(parsed.ui || {}) },
     };
   } catch {
     return {
       trades: [],
       settings: { ...DEFAULT_SETTINGS },
       filters: { ...DEFAULT_FILTERS },
+      ui: { ...DEFAULT_UI },
     };
   }
 }

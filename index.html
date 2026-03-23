@@ -19,134 +19,151 @@
           <p class="eyebrow">SWING STOCK</p>
           <h1>Trading Board</h1>
         </div>
+        <nav class="view-switch" aria-label="페이지 전환">
+          <button type="button" class="view-tab active" data-view="register">스윙 등록</button>
+          <button type="button" class="view-tab" data-view="manage">관리</button>
+        </nav>
       </header>
 
-      <main class="layout">
-        <section class="panel panel-form">
-          <div class="panel-title">
-            <h2>새 종목 추가</h2>
+      <main class="views">
+        <section class="view-page active" data-view-panel="register">
+          <div class="layout">
+            <section class="panel panel-form">
+              <div class="panel-title">
+                <h2>새 종목 추가</h2>
+              </div>
+
+              <form id="trade-form" class="trade-form">
+                <label>
+                  <span>종목명</span>
+                  <input name="symbol" type="text" placeholder="예: 삼성전자" required />
+                </label>
+                <label>
+                  <span>시장 통화</span>
+                  <select name="currency">
+                    <option value="KRW">원화 (국장)</option>
+                    <option value="USD">달러 (미장)</option>
+                  </select>
+                </label>
+                <label>
+                  <span>메모</span>
+                  <input name="memo" type="text" placeholder="예: 20일선 눌림목" />
+                </label>
+                <label>
+                  <span>1차 매수가</span>
+                  <input name="entry1Price" type="number" min="0" step="0.01" placeholder="70000" required />
+                </label>
+                <label>
+                  <span>1차 수량</span>
+                  <input name="entry1Qty" type="number" min="0" step="1" placeholder="10" required />
+                </label>
+                <label>
+                  <span>2차 수량</span>
+                  <input name="entry2Qty" type="number" min="0" step="1" value="10" />
+                </label>
+                <label>
+                  <span>3차 수량</span>
+                  <input name="entry3Qty" type="number" min="0" step="1" value="10" />
+                </label>
+                <label>
+                  <span>허용 손실액</span>
+                  <input name="lossAmount" type="number" min="0" step="1" value="200000" />
+                </label>
+                <button type="submit" class="primary-btn">종목 추가</button>
+              </form>
+            </section>
+
+            <section class="panel panel-summary">
+              <div class="panel-title">
+                <h2>매매 요약</h2>
+              </div>
+              <div id="summary-grid" class="summary-grid"></div>
+            </section>
           </div>
 
-          <form id="trade-form" class="trade-form">
-            <label>
-              <span>종목명</span>
-              <input name="symbol" type="text" placeholder="예: 삼성전자" required />
-            </label>
-            <label>
-              <span>시장 통화</span>
-              <select name="currency">
-                <option value="KRW">원화 (국장)</option>
-                <option value="USD">달러 (미장)</option>
-              </select>
-            </label>
-            <label>
-              <span>메모</span>
-              <input name="memo" type="text" placeholder="예: 20일선 눌림목" />
-            </label>
-            <label>
-              <span>1차 매수가</span>
-              <input name="entry1Price" type="number" min="0" step="0.01" placeholder="70000" required />
-            </label>
-            <label>
-              <span>1차 수량</span>
-              <input name="entry1Qty" type="number" min="0" step="1" placeholder="10" required />
-            </label>
-            <label>
-              <span>2차 수량</span>
-              <input name="entry2Qty" type="number" min="0" step="1" value="10" />
-            </label>
-            <label>
-              <span>3차 수량</span>
-              <input name="entry3Qty" type="number" min="0" step="1" value="10" />
-            </label>
-            <label>
-              <span>허용 손실액</span>
-              <input name="lossAmount" type="number" min="0" step="1" value="200000" />
-            </label>
-            <button type="submit" class="primary-btn">종목 추가</button>
-          </form>
+          <section class="panel control-panel">
+            <div class="panel-title">
+              <h2>비용 설정</h2>
+            </div>
+            <div class="controls-layout">
+              <form id="cost-form" class="cost-form compact-grid">
+                <label>
+                  <span>매수 수수료율 (%)</span>
+                  <input id="buy-fee-rate" type="number" min="0" step="0.001" />
+                </label>
+                <label>
+                  <span>매도 수수료율 (%)</span>
+                  <input id="sell-fee-rate" type="number" min="0" step="0.001" />
+                </label>
+                <label>
+                  <span>매도 세금 (%)</span>
+                  <input id="sell-tax-rate" type="number" min="0" step="0.001" />
+                </label>
+                <label>
+                  <span>USD/KRW 환율</span>
+                  <input id="usd-krw-rate" type="number" min="0" step="0.01" />
+                </label>
+                <button id="reset-cost-btn" type="button" class="secondary-btn">기본 비용 재설정</button>
+              </form>
+              <div class="export-actions">
+                <button id="export-json-btn" type="button" class="secondary-btn">JSON 내보내기</button>
+                <button id="export-csv-btn" type="button" class="secondary-btn">CSV 내보내기</button>
+              </div>
+            </div>
+          </section>
         </section>
 
-        <section class="panel panel-summary">
-          <div class="panel-title">
-            <h2>매매 요약</h2>
-          </div>
-          <div id="summary-grid" class="summary-grid"></div>
+        <section class="view-page" data-view-panel="manage">
+          <section class="panel control-panel">
+            <div class="panel-title">
+              <h2>필터</h2>
+            </div>
+            <div class="controls-layout">
+              <form id="filter-form" class="filter-form compact-grid">
+                <label>
+                  <span>검색</span>
+                  <input id="search-input" type="text" placeholder="종목명 또는 메모 검색" />
+                </label>
+                <label>
+                  <span>통화</span>
+                  <select id="currency-filter">
+                    <option value="all">전체</option>
+                    <option value="KRW">원화</option>
+                    <option value="USD">달러</option>
+                  </select>
+                </label>
+                <label>
+                  <span>상태</span>
+                  <select id="status-filter">
+                    <option value="all">전체</option>
+                    <option value="open">진행중</option>
+                    <option value="success">성공</option>
+                    <option value="fail">실패</option>
+                  </select>
+                </label>
+                <label>
+                  <span>정렬</span>
+                  <select id="sort-filter">
+                    <option value="latest">최신순</option>
+                    <option value="oldest">오래된순</option>
+                    <option value="profit_desc">손익 높은순</option>
+                    <option value="profit_asc">손익 낮은순</option>
+                  </select>
+                </label>
+                <button id="reset-filter-btn" type="button" class="secondary-btn">필터 초기화</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel panel-list">
+            <div class="panel-title">
+              <h2>종목별 시뮬레이션</h2>
+              <p id="list-caption"></p>
+            </div>
+            <div id="trade-list" class="trade-list"></div>
+          </section>
         </section>
       </main>
-
-      <section class="panel control-panel">
-        <div class="panel-title">
-          <h2>조회 및 비용 설정</h2>
-        </div>
-        <div class="controls-layout">
-          <form id="filter-form" class="filter-form">
-            <label>
-              <span>검색</span>
-              <input id="search-input" type="text" placeholder="종목명 또는 메모 검색" />
-            </label>
-            <label>
-              <span>통화</span>
-              <select id="currency-filter">
-                <option value="all">전체</option>
-                <option value="KRW">원화</option>
-                <option value="USD">달러</option>
-              </select>
-            </label>
-            <label>
-              <span>상태</span>
-              <select id="status-filter">
-                <option value="all">전체</option>
-                <option value="open">진행중</option>
-                <option value="success">성공</option>
-                <option value="fail">실패</option>
-              </select>
-            </label>
-            <label>
-              <span>정렬</span>
-              <select id="sort-filter">
-                <option value="latest">최신순</option>
-                <option value="oldest">오래된순</option>
-                <option value="profit_desc">손익 높은순</option>
-                <option value="profit_asc">손익 낮은순</option>
-              </select>
-            </label>
-            <button id="reset-filter-btn" type="button" class="secondary-btn">필터 초기화</button>
-          </form>
-
-          <form id="cost-form" class="cost-form">
-            <label>
-              <span>매수 수수료율 (%)</span>
-              <input id="buy-fee-rate" type="number" min="0" step="0.001" />
-            </label>
-            <label>
-              <span>매도 수수료율 (%)</span>
-              <input id="sell-fee-rate" type="number" min="0" step="0.001" />
-            </label>
-            <label>
-              <span>매도 세금 (%)</span>
-              <input id="sell-tax-rate" type="number" min="0" step="0.001" />
-            </label>
-            <label>
-              <span>USD/KRW 환율</span>
-              <input id="usd-krw-rate" type="number" min="0" step="0.01" />
-            </label>
-            <button id="reset-cost-btn" type="button" class="secondary-btn">기본 비용 재설정</button>
-          </form>
-          <div class="export-actions">
-            <button id="export-json-btn" type="button" class="secondary-btn">JSON 내보내기</button>
-            <button id="export-csv-btn" type="button" class="secondary-btn">CSV 내보내기</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel panel-list">
-        <div class="panel-title">
-          <h2>종목별 시뮬레이션</h2>
-          <p id="list-caption"></p>
-        </div>
-        <div id="trade-list" class="trade-list"></div>
-      </section>
     </div>
 
     <template id="trade-card-template">
